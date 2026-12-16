@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "query": "?demo=1" },
+  { "name": "2-levels.jpg", "query": "?shot=levels" },
+  { "name": "3-midnight.jpg", "query": "?shot=level2" },
+  { "name": "4-win.jpg", "query": "?shot=win" }
+]

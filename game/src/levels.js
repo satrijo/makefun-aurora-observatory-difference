@@ -1,0 +1,216 @@
+/**
+ * Aurora Observatory — Level palettes, scene metadata, and spot-the-difference targets.
+ * Each level reimagines the snowy alpine observatory ridge at a distinct polar hour
+ * (Dusk Aurora, Midnight Starfall, Alpine Dawn) with 7, 8, and 9 deliberate differences.
+ * Coordinates are in logical panel space (604 x 586).
+ */
+
+export const PANEL_WIDTH = 604;
+export const PANEL_HEIGHT = 586;
+
+export const DIFF_KIND = Object.freeze({
+  COLOR: 'color',
+  MISSING: 'missing',
+  MOVED: 'moved',
+  DETAIL: 'detail',
+  SIGN: 'sign',
+  ANIMAL: 'animal',
+});
+
+/**
+ * Color palettes for the three atmospheric alpine times of day.
+ * Warm amber/gold window & lantern light contrasts against cool polar snow & aurora ribbons.
+ */
+export const LEVEL_PALETTES = Object.freeze({
+  dusk: {
+    id: 'dusk',
+    name: 'Dusk Aurora',
+    subtitle: 'Emerald twilight over snowy peaks',
+    skyStops: ['#09102a', '#162452', '#2b3870', '#634476', '#b86c7c'],
+    nebulaColor: 'rgba(138, 182, 255, 0.10)',
+    auroraBands: [
+      { top: 'rgba(64, 245, 194, 0.0)', mid: 'rgba(54, 245, 190, 0.56)', low: 'rgba(40, 212, 184, 0.14)', y: 88, amp: 26, phase: 0.2 },
+      { top: 'rgba(126, 108, 255, 0.0)', mid: 'rgba(136, 122, 255, 0.40)', low: 'rgba(58, 220, 232, 0.10)', y: 120, amp: 20, phase: 1.7 },
+      { top: 'rgba(116, 255, 172, 0.0)', mid: 'rgba(104, 252, 184, 0.36)', low: 'rgba(46, 190, 158, 0.06)', y: 146, amp: 15, phase: 3.1 },
+    ],
+    moonColor: '#fff6d8',
+    moonGlow: 'rgba(255, 240, 195, 0.26)',
+    starAlpha: 0.85,
+    farPeakLit: '#3a517f',
+    farPeakShade: '#1d2d52',
+    midRidgeLit: '#2d4570',
+    midRidgeShade: '#172848',
+    snowBright: '#dce9fb',
+    snowMid: '#b5cde9',
+    snowDeep: '#7f9dc4',
+    snowShadow: '#516d96',
+    pineDark: '#10263b',
+    pineMid: '#18374f',
+    pineSnow: '#cfe3f8',
+    lakeStops: ['#163457', '#1c446c', '#25527d', '#193b60'],
+    lakeAuroraTint: 'rgba(62, 232, 186, 0.24)',
+    windowGlow: '#ffcb6b',
+    windowBright: '#fff1b8',
+    windowHalo: 'rgba(255, 198, 92, 0.30)',
+    domeBody: '#3d6377',
+    domeHighlight: '#7ba6b8',
+    domeShade: '#203a4b',
+    viaductStone: '#4b5b7a',
+    viaductShade: '#2f3d59',
+    cardAccent: '#3ee8b5',
+  },
+  midnight: {
+    id: 'midnight',
+    name: 'Midnight Starfall',
+    subtitle: 'Magenta-teal aurora & polar starfield',
+    skyStops: ['#020612', '#060e24', '#0b1838', '#12244a', '#1a325a'],
+    nebulaColor: 'rgba(115, 155, 255, 0.16)',
+    auroraBands: [
+      { top: 'rgba(208, 92, 255, 0.0)', mid: 'rgba(190, 92, 255, 0.48)', low: 'rgba(58, 232, 220, 0.12)', y: 80, amp: 28, phase: 0.9 },
+      { top: 'rgba(42, 248, 214, 0.0)', mid: 'rgba(44, 248, 210, 0.58)', low: 'rgba(48, 196, 188, 0.11)', y: 116, amp: 22, phase: 2.3 },
+      { top: 'rgba(130, 255, 138, 0.0)', mid: 'rgba(112, 250, 160, 0.34)', low: 'rgba(36, 174, 156, 0.06)', y: 146, amp: 14, phase: 4.0 },
+    ],
+    moonColor: '#f3f7ff',
+    moonGlow: 'rgba(198, 224, 255, 0.32)',
+    starAlpha: 1.0,
+    farPeakLit: '#283f69',
+    farPeakShade: '#111e39',
+    midRidgeLit: '#20365c',
+    midRidgeShade: '#0d1b34',
+    snowBright: '#c9ddf5',
+    snowMid: '#9cb9dd',
+    snowDeep: '#6885ad',
+    snowShadow: '#3e577d',
+    pineDark: '#0a1b2e',
+    pineMid: '#10283f',
+    pineSnow: '#b8d1ee',
+    lakeStops: ['#0d2442', '#133459', '#1b426b', '#102947'],
+    lakeAuroraTint: 'rgba(72, 238, 210, 0.28)',
+    windowGlow: '#ffbe4f',
+    windowBright: '#fff0ad',
+    windowHalo: 'rgba(255, 186, 68, 0.36)',
+    domeBody: '#355470',
+    domeHighlight: '#6b94b4',
+    domeShade: '#1a2f46',
+    viaductStone: '#3c4d6d',
+    viaductShade: '#233049',
+    cardAccent: '#c490ff',
+  },
+  dawn: {
+    id: 'dawn',
+    name: 'Alpine Dawn',
+    subtitle: 'First rose-gold light on the ridge',
+    skyStops: ['#141d42', '#283466', '#4f487a', '#9c667d', '#e59c7b'],
+    nebulaColor: 'rgba(255, 190, 175, 0.10)',
+    auroraBands: [
+      { top: 'rgba(110, 245, 206, 0.0)', mid: 'rgba(106, 232, 198, 0.26)', low: 'rgba(92, 214, 190, 0.04)', y: 86, amp: 20, phase: 1.2 },
+      { top: 'rgba(255, 168, 212, 0.0)', mid: 'rgba(232, 152, 206, 0.24)', low: 'rgba(255, 194, 158, 0.06)', y: 118, amp: 16, phase: 2.8 },
+      { top: 'rgba(146, 252, 218, 0.0)', mid: 'rgba(126, 226, 198, 0.18)', low: 'rgba(242, 182, 146, 0.03)', y: 146, amp: 12, phase: 4.4 },
+    ],
+    moonColor: '#fff8e8',
+    moonGlow: 'rgba(255, 224, 188, 0.24)',
+    starAlpha: 0.48,
+    farPeakLit: '#7d6684',
+    farPeakShade: '#38365b',
+    midRidgeLit: '#61557a',
+    midRidgeShade: '#2c3052',
+    snowBright: '#f5e7ee',
+    snowMid: '#d5c6de',
+    snowDeep: '#9e97ba',
+    snowShadow: '#6d6991',
+    pineDark: '#1b273f',
+    pineMid: '#263854',
+    pineSnow: '#eadce8',
+    lakeStops: ['#2b395c', '#45486e', '#6f5c7a', '#3a4162'],
+    lakeAuroraTint: 'rgba(246, 176, 148, 0.25)',
+    windowGlow: '#ffd070',
+    windowBright: '#fff4c6',
+    windowHalo: 'rgba(255, 202, 98, 0.26)',
+    domeBody: '#635e7c',
+    domeHighlight: '#b7989f',
+    domeShade: '#353450',
+    viaductStone: '#6b627e',
+    viaductShade: '#423c58',
+    cardAccent: '#f5a676',
+  },
+});
+
+/**
+ * Full list of playable levels. Each difference entry stores:
+ * - id: stable key checked by scene painter when rendering the right panel
+ * - x, y: center in panel coordinates (604 x 586)
+ * - radius: generous fair hit radius
+ * - kind: category from DIFF_KIND
+ * - label: human-readable discovery note shown in the status bar when found
+ */
+export const LEVELS = Object.freeze([
+  {
+    index: 0,
+    id: 'dusk',
+    title: 'Dusk Aurora',
+    palette: LEVEL_PALETTES.dusk,
+    signLeft: 'RIDGE INN',
+    signRight: 'PINE INN',
+    trailSignLeft: 'LAKE →',
+    trailSignRight: 'LAKE →',
+    parSeconds: 95,
+    maxHints: 3,
+    demoPreFound: ['dusk_gondola', 'dusk_smoke', 'dusk_fox'],
+    differences: [
+      { id: 'dusk_telescope', x: 422, y: 162, radius: 32, kind: DIFF_KIND.MOVED, label: 'Observatory telescope tilted higher' },
+      { id: 'dusk_gondola', x: 138, y: 194, radius: 30, kind: DIFF_KIND.COLOR, label: 'Ski lift gondola changed to gold' },
+      { id: 'dusk_smoke', x: 96, y: 294, radius: 30, kind: DIFF_KIND.MISSING, label: 'Chalet chimney smoke vanished' },
+      { id: 'dusk_sign', x: 248, y: 318, radius: 34, kind: DIFF_KIND.SIGN, label: 'Lodge sign changed to PINE INN' },
+      { id: 'dusk_hut_window', x: 522, y: 356, radius: 28, kind: DIFF_KIND.COLOR, label: 'Watchman hut window turned dark' },
+      { id: 'dusk_scarf', x: 296, y: 492, radius: 30, kind: DIFF_KIND.COLOR, label: 'Ice skater scarf changed to mint' },
+      { id: 'dusk_fox', x: 493, y: 506, radius: 34, kind: DIFF_KIND.ANIMAL, label: 'Red fox moved along the snowbank' },
+    ],
+  },
+  {
+    index: 1,
+    id: 'midnight',
+    title: 'Midnight Starfall',
+    palette: LEVEL_PALETTES.midnight,
+    signLeft: 'STAR LODGE',
+    signRight: 'MOON LODGE',
+    trailSignLeft: 'LAKE →',
+    trailSignRight: 'LAKE →',
+    parSeconds: 120,
+    maxHints: 3,
+    demoPreFound: ['mid_moon', 'mid_wreath', 'mid_snowman', 'mid_pennant'],
+    differences: [
+      { id: 'mid_moon', x: 516, y: 74, radius: 32, kind: DIFF_KIND.DETAIL, label: 'Crescent moon became a full moon' },
+      { id: 'mid_pennant', x: 492, y: 174, radius: 28, kind: DIFF_KIND.COLOR, label: 'Observatory turret pennant changed color' },
+      { id: 'mid_train_car', x: 42, y: 264, radius: 32, kind: DIFF_KIND.DETAIL, label: 'Extra red caboose joined the train' },
+      { id: 'mid_owl', x: 358, y: 274, radius: 30, kind: DIFF_KIND.ANIMAL, label: 'Snowy owl perched on higher branch' },
+      { id: 'mid_sign', x: 248, y: 318, radius: 34, kind: DIFF_KIND.SIGN, label: 'Lodge sign changed to MOON LODGE' },
+      { id: 'mid_wreath', x: 102, y: 364, radius: 28, kind: DIFF_KIND.MISSING, label: 'Chalet door wreath is missing' },
+      { id: 'mid_snowman', x: 74, y: 462, radius: 30, kind: DIFF_KIND.DETAIL, label: 'Snowman swapped top hat for red beanie' },
+      { id: 'mid_pier_lantern', x: 400, y: 458, radius: 28, kind: DIFF_KIND.MISSING, label: 'Pier lantern vanished from dock post' },
+    ],
+  },
+  {
+    index: 2,
+    id: 'dawn',
+    title: 'Alpine Dawn',
+    palette: LEVEL_PALETTES.dawn,
+    signLeft: 'DAWN INN',
+    signRight: 'PEAK INN',
+    trailSignLeft: 'LAKE →',
+    trailSignRight: '← PEAK',
+    parSeconds: 145,
+    maxHints: 3,
+    demoPreFound: ['dawn_gondola', 'dawn_headlight', 'dawn_coat', 'dawn_firewood'],
+    differences: [
+      { id: 'dawn_gondola', x: 224, y: 162, radius: 30, kind: DIFF_KIND.MISSING, label: 'Upper ski gondola cabin missing' },
+      { id: 'dawn_dome_star', x: 458, y: 144, radius: 30, kind: DIFF_KIND.DETAIL, label: 'Observatory dome gold trim removed' },
+      { id: 'dawn_headlight', x: 186, y: 264, radius: 32, kind: DIFF_KIND.MISSING, label: 'Alpine train headlight switched off' },
+      { id: 'dawn_sign', x: 248, y: 318, radius: 34, kind: DIFF_KIND.SIGN, label: 'Lodge sign changed to PEAK INN' },
+      { id: 'dawn_coat', x: 364, y: 378, radius: 28, kind: DIFF_KIND.COLOR, label: 'Villager parka changed to crimson' },
+      { id: 'dawn_firewood', x: 560, y: 374, radius: 28, kind: DIFF_KIND.MISSING, label: 'Firewood stack disappeared by hut' },
+      { id: 'dawn_skater', x: 196, y: 500, radius: 30, kind: DIFF_KIND.COLOR, label: 'Left skater coat changed to gold' },
+      { id: 'dawn_hare', x: 540, y: 514, radius: 28, kind: DIFF_KIND.ANIMAL, label: 'White snow hare left the fox' },
+      { id: 'dawn_trail_sign', x: 48, y: 534, radius: 32, kind: DIFF_KIND.SIGN, label: 'Trail signpost reversed to ← PEAK' },
+    ],
+  },
+]);
